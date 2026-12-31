@@ -1,6 +1,6 @@
-# Arcade Rom Template
+# Astro Ninja Man CV1000
 
-A gameplay patch template for arcade games.<br>
+A port of Astro Ninja Man DX (Famicom/NES) to the Cave CV1000-D arcade board.<br>
 This repository holds only source, tools and notes. **No ROM data is included**; you patch your own legally owned dump.
 
 ## About
@@ -9,36 +9,42 @@ Why did I make this? Because it's fun and for my own personal research to see th
 While Claude was used I put effort in making sure there are balanced gameplay.<br>
 I did all the testing and planning.
 
-## Change Notes
+## QOL Changes
 
-- Initial template: web patcher (`index.html`), MiSTer core definition (`mister/`), and an empty `patch.py` placeholder for the future CLI patcher
-- All game-specific values are placeholders (`[game]`, `[romset]`, etc.) — replace them to start a new project
-- The new-project checklist is in `dev_notes/dev_notes.md`; build history is in the commit log
+- **Five stages in one game:** Quick Game is now stage 3 of the Normal Game, and the old stages 3 and 4 are stages 4 and 5. There is one score table instead of two.
+- **Coin operated:** the title screen shows INSERT COIN TO START, then NORMAL GAME once a coin is in. Each game uses one credit.
+- **Option on the TEST button:** press TEST at any time to open Option, and again to leave. Pressing it during a game ends that game. You can start from any of the five stages there.
+- **No sprite flicker:** the NES limit of 8 sprites on a line is gone, so characters and shots no longer blank each other out.
+- **Music is never cut off by sound effects:** they play on separate channels.
+- **Boss explosions always play in full:** other sound effects can no longer cut them off.
+- **More stars:** three extra layers fall behind the game at different speeds, in each stage's colours.
+- **Boss warning:** the music fades out slowly when the sign appears, instead of stopping dead.
+- **Layered ground on every stage:** the ground of stages 2, 3 and 4 now scrolls in strips at different speeds, as it already did in the others.
 
 ## Patching the game
 
 ### Web Patcher
 
-Open the **[Web Patcher](https://iamthechuckster.github.io/[game]/)** (`index.html`) and drop in your `rom.zip`. It checks the file names and CRCs, builds the patched files automatically, and lets you download just the patched files or a complete `rom.zip` romset. Everything runs in your browser; nothing is uploaded.
+Open the **[Web Patcher](https://iamthechuckster.github.io/Astro_Ninja_Man/)** (`index.html`) and drop in `dsmbl.zip` (Deathsmiles MegaBlack Label) and `Astro Ninja Man DX.nes`. It checks both, then lets you download `astroninja1000.zip` and the matching `.mra` for MiSTer. Everything runs in your browser; nothing is uploaded.
 
 ### With Python
 
-Run `patch.py` for command-line patching. **This file is currently an empty placeholder** — it is intended to produce the same filenames and CRCs as the web patcher, but is not implemented yet. The web patcher above is the working path.
+Put `dsmbl.zip` and `Astro Ninja Man DX.nes` in `roms/` and run `python patch.py`. It needs [Node.js](https://nodejs.org) to convert the sound. It writes the same files as the web patcher to `work/out/`.
 
 ## Testing
 
-This template was tested with MAME 0.289 and Mister FPGA<br>
+Tested with MAME 0.289 and its music with a simulation of the MiSTer core's sound chip. It has not been tried on a real board<br>
 It may even work on a PCB but do so on your own risk.
 
 ## Credits
 
 - [IAmTheChuckster](https://github.com/IAmTheChuckster) — project, testing
 - [Claude](https://claude.ai) (Anthropic) — reverse engineering and web patcher code
-- **[FPGA Core Developer]** — core used for testing (replace with actual developer)
+- [ika-musume](https://github.com/ika-musume/ikacore_CV1k) — MiSTer CV1000 core
 
 ## AI Usage
 Get a tissue
 
 ## Disclaimer
 
-This repository contains a fan-made patch for research and technical analysis. The repository does not intentionally distribute the original game ROM, executable, or game assets. Users must obtain their own copy of the original game. This project is unofficial and is not affiliated with, endorsed by, or authorized by **[GAME DEVELOPER/PUBLISHER]**. All rights to the original game and its associated intellectual property remain with their respective rights holders. No license to third-party copyrighted material is granted by this repository.
+This repository contains a fan-made patch for research and technical analysis. The repository does not intentionally distribute the original game ROM, executable, or game assets. Users must obtain their own copy of the original game. This project is unofficial and is not affiliated with, endorsed by, or authorized by the developers of Astro Ninja Man or by Cave. All rights to the original game and its associated intellectual property remain with their respective rights holders. No license to third-party copyrighted material is granted by this repository.
