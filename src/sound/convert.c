@@ -19,14 +19,14 @@ void *memcpy(void *d, const void *s, size_t n) { unsigned char *p = d; const uns
 #define EXPORT(name) __attribute__((export_name(#name))) name
 
 #define ROM_SIZE 0x800000
-#define RATE 16000
+#define RATE 32000
 #define BOARD_HZ 60.024       /* the game runs at the board's frame rate */
 #define FRAME_CYCLES (FRAME_DOTS / 3.0)
 #define MAX_SAMPLES (RATE * 150)
 #define OVER 8
 #define TAPS 384              /* low-pass filter, at 8 times the final rate */
 #define HISTORY 480
-#define FRAME_BYTES 640       /* most for one 72 ms frame */
+#define FRAME_BYTES 640       /* most for one 36 ms frame */
 #define TAIL 16               /* slots the decoder's filter takes to fall silent */
 #define EARLY 7               /* slots cut off to make up for the decoder's delay */
 
@@ -38,7 +38,7 @@ static double fir[TAPS];
 static u32 ring_n;
 static double dc; static int dc_set;
 
-/* ---- 8 x 16 kHz down to 16 kHz ---- */
+/* ---- 8 x 32 kHz down to 32 kHz ---- */
 
 static void bin_out(double v)
 {
@@ -51,7 +51,7 @@ static void bin_out(double v)
         const float *p = ring + ring_n % TAPS;
         double t = 0;
         for (i = 0; i < TAPS; i++) t += p[i] * fir[i];
-        dc += (t - dc) * 0.0145;      /* the console's own high-pass, 37 Hz */
+        dc += (t - dc) * 0.00728;      /* the console's own high-pass, 37 Hz */
         pcm[pcm_n++] = (t - dc) * SOUND_GAIN;
     }
 }
@@ -61,7 +61,7 @@ static void fir_init(void)
     int i;
     double sum = 0;
     for (i = 0; i < TAPS; i++) {
-        double x = i - (TAPS - 1) / 2.0, w = 2 * PI * 7300 / (RATE * OVER);
+        double x = i - (TAPS - 1) / 2.0, w = 2 * PI * 14600 / (RATE * OVER);
         double u = 2 * PI * (i + 0.5) / TAPS;
         fir[i] = sin_(x * w - 2 * PI * (s32)(x * w / (2 * PI))) / x * (0.42 - 0.5 * cos_(u) + 0.08 * cos_(2 * u));
         sum += fir[i];

@@ -1,5 +1,5 @@
 <!--
-  ikacore_CV1k MRA - Astro Ninja Man CV1000 (12/31/2026 B12).
+  ikacore_CV1k MRA - Astro Ninja Man CV1000 (12/31/2026 B13).
 
   DELIVERY: the NAND and YMZ images do not stream over the ioctl/SPI
   lane.  Both roms carry an `address=` attribute, so Main_MiSTer
@@ -24,7 +24,7 @@
 -->
 <misterromdescription>
     <about author="ika-musume" source="https://github.com/ika-musume/ikacore_CV1k"/>
-    <name>Astro Ninja Man CV1000 (12/31/2026 B12)</name>
+    <name>Astro Ninja Man CV1000 (12/31/2026 B13)</name>
     <setname>astroninja1000</setname>
     <year>2026</year>
     <manufacturer>Cave</manufacturer>
@@ -36,9 +36,9 @@
     </rom>
 
     <rom index="2" address="0x3C800000" zip="astroninja1000.zip" md5="none">
-        <part name="u23" crc="17880718"/>
+        <part name="u23" crc="fc0d4f6f"/>
         <part repeat="0x400000">00</part>
-        <part name="u24" crc="4746013b"/>
+        <part name="u24" crc="9d1cf2fa"/>
         <part repeat="0x400000">00</part>
     </rom>
 

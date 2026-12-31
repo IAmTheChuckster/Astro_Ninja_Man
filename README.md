@@ -17,6 +17,7 @@ I did all the testing and planning.
 - **No sprite flicker:** the NES limit of 8 sprites on a line is gone, so characters and shots no longer blank each other out.
 - **Music is never cut off by sound effects:** they play on separate channels.
 - **Boss explosions always play in full:** other sound effects can no longer cut them off.
+- **Clearer sound:** music and effects are recorded at 32 kHz, twice the rate of earlier builds.
 - **More stars:** three extra layers fall behind the game at different speeds, in each stage's colours.
 - **Boss warning:** the music fades out slowly when the sign appears, instead of stopping dead.
 - **Layered ground on every stage:** the ground of stages 2, 3 and 4 now scrolls in strips at different speeds, as it already did in the others.

@@ -10,6 +10,6 @@
  * on. The loop goes to the next channel. */
 #define SOUND_SONG_CHANNELS 3     /* channels 0-2 */
 #define SOUND_SEQUENCE(n, channel) (((n) - 2) * SOUND_SONG_CHANNELS + (channel))
-#define SOUND_MIN_INTRO    150    /* slots of 2 ms */
+#define SOUND_MIN_INTRO    300    /* slots of 1 ms */
 #define SOUND_GAIN         1.8    /* loudest song peaks just below full scale */
 #endif

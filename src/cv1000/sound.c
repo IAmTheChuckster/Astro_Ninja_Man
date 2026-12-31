@@ -11,7 +11,7 @@
  * and either get cut off by the next one or, while a sound of top priority plays,
  * do not start at all.
  * The other users have several channels each and take the next one for every new sound,
- * because a channel that is busy finishes its block (up to 72 ms) first. */
+ * because a channel that is busy finishes its block (up to 36 ms) first. */
 #include "hw.h"
 #include "../nes/nes.h"
 #include "../sound/sounds.h"

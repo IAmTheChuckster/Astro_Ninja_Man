@@ -1,10 +1,11 @@
 /* Encoder for the YMZ770's compressed format ("AMM"): MPEG-1 layer II style
- * subband coding, mono, 16 kHz, 1152 samples a frame, 30 bands. The header
+ * subband coding, mono, 32 kHz, 1152 samples a frame, 30 bands. The header
  * bits and the end mark are the ones found in Cave's own sound ROMs. */
 
 #define SLOT 32               /* samples per subband slot */
 #define SLOTS 36              /* slots per full frame */
-#define BANDS 30
+#define BANDS 30              /* 500 Hz each */
+#define TOP_BAND 26           /* nothing above 13 kHz: the sounds have to fit in 8 MB */
 
 /* First half of the standard's symmetric window, times 65536. */
 static const s32 window_half[257] = {
@@ -25,6 +26,12 @@ static const s32 window_half[257] = {
     37489, 39336, 41176, 43006, 44821, 46617, 48390, 50137, 51853, 53534, 55178, 56778, 58333, 59838, 61289, 62684,
     64019, 65290, 66494, 67629, 68692, 69679, 70590, 71420, 72169, 72835, 73415, 73908, 74313, 74630, 74856, 74992,
     75038,
+};
+
+/* Centre of each band on the ear's own scale (Bark). */
+static const double bark[BANDS] = {
+    2.45, 6.58, 9.79, 12.12, 13.87, 15.23, 16.32, 17.21, 17.96, 18.59, 19.13, 19.60, 20.02, 20.38, 20.70,
+    20.99, 21.25, 21.49, 21.70, 21.90, 22.08, 22.24, 22.39, 22.53, 22.65, 22.77, 22.88, 22.98, 23.08, 23.17,
 };
 
 static double win[512], costab[32][32], scf[64];
@@ -136,18 +143,20 @@ static void frame(double (*s)[32], int n, int budget)
     for (b = 0; b < BANDS; b++) {
         double hide = -84;                    /* inaudible anyway */
         for (i = 0; i < BANDS; i++) {
-            double m = db[i] - 16 - (i < b ? (b - i) * 5.0 : (i - b) * 14.0);
+            /* a clear tone hides less than the dense harmonics and noise higher up */
+            double m = db[i] - (i < 2 ? 22 : i < 4 ? 16 : i > 14 ? 3 : 16 - 1.3 * (i - 4))
+                - (i < b ? (bark[b] - bark[i]) * 11.0 : (bark[i] - bark[b]) * 30.0);
             if (m > hide) hide = m;
         }
         need[b] = db[b] - hide;
     }
     for (;;) {
         int best = -1, cost = 0;
-        double worst = -5.5;                  /* stop when noise is 5.5 dB below what is needed */
+        double worst = 0;                     /* stop when noise is hidden */
         for (b = 0; b < BANDS; b++) {
             double nmr = need[b] - quant[alloc_quant(b, a[b])].snr;
             int c;
-            if (a[b] + 1 >= 1 << alloc_bits(b) || (!a[b] && need[b] <= 0)) continue;
+            if (b >= TOP_BAND || a[b] + 1 >= 1 << alloc_bits(b) || (!a[b] && need[b] <= 0)) continue;
             if (nmr <= worst) continue;
             c = (triplet_bits(alloc_quant(b, a[b] + 1)) - triplet_bits(alloc_quant(b, a[b]))) * triplets;
             if (!a[b]) c += 2 + 6 * (sel[b] == 2 ? 1 : sel[b] ? 2 : 3);
@@ -159,8 +168,8 @@ static void frame(double (*s)[32], int n, int budget)
         used += cost;
     }
 
-    /* sync, 2.5 rate family, variable rate, whole packets, 16 kHz, rest, mono, table 4 */
-    put(0xFFF, 12); put(2, 3); put(0, 1); put(n / 3, 4); put(2, 2); put(n % 3, 2); put(3, 2); put(0, 2); put(4, 3); put(0, 1);
+    /* sync, full rate family, variable rate, whole packets, 32 kHz, rest, mono, table 4 */
+    put(0xFFF, 12); put(6, 3); put(0, 1); put(n / 3, 4); put(2, 2); put(n % 3, 2); put(3, 2); put(0, 2); put(4, 3); put(0, 1);
     for (b = 0; b < BANDS; b++) put(a[b], alloc_bits(b));
     for (b = 0; b < BANDS; b++) if (a[b]) put(sel[b], 2);
     for (b = 0; b < BANDS; b++) if (a[b]) {

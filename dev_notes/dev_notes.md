@@ -2,7 +2,7 @@
 
 How this project works, why it is built this way, and what was found out along the way. Build, run and test commands are in `src/cv1000/README.md`; the list of changes to the game is in the main `README.md`.
 
-## Current State (Build 12)
+## Current State (Build 13)
 
 Astro Ninja Man DX runs on the CV1000-D through an NES core (`src/nes/`) and a board layer (`src/cv1000/`). Its sound is recorded from the game's own sound driver while patching (`src/sound/`) and played by the YMZ770.
 
@@ -13,7 +13,7 @@ Tested in MAME 0.289. On MiSTer, Build 5 was the first to boot (12/31/2026), and
 - **Inputs:** `dsmbl.zip` and `Astro Ninja Man DX.nes` (CRC32 `63f66b7c`), in `roms/` for `patch.py`.
 - **`u2`:** copied as it is; the game does not use it.
 - **`u4`** (CPU byte order): program at 0, `.nes` file at `0x100000`, `FPGA` + length + firmware at `0x300000`. The blitter FPGA firmware comes from `0x2C60` in the original `u4`.
-- **`u23` + `u24`:** 8 MB of YMZ770 recordings, 7.3 MB used. Made by `src/sound/convert.c`, compiled to `src/sound/sound.wasm`. The web page has a copy inside and `patch.py` runs it with Node.js, so both make identical files.
+- **`u23` + `u24`:** 8 MB of YMZ770 recordings at 32 kHz, 8.33 of 8.39 million bytes used, so new sounds need stronger compression (`amm.h`: `TOP_BAND` and the masking offsets) first. The rate applies to the whole chip, so every recording must use it. Made by `src/sound/convert.c`, compiled to `src/sound/sound.wasm`. The web page has a copy inside and `patch.py` runs it with Node.js, so both make identical files.
 - **The `.mra` decides** the output zip's name, the part names and the CRCs. `index.html` holds a copy of it.
 
 ## Making a Build
