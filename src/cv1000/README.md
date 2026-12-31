@@ -1,6 +1,6 @@
 # Astro Ninja Man on the CV1000-D
 
-`../nes/` is a portable NES core for this one game; this folder is the board side. Tested in MAME 0.289 only, not on MiSTer or a real PCB.
+`../nes/` is a portable NES core for this one game; this folder is the board side.
 
 ## Build
 
