@@ -9,3 +9,17 @@ work/
 
 # Local emulators for testing
 emulators/
+
+# Game code and data, wherever it is: original ROMs, built ROMs, ROM sets and
+# disassembly. The mod's own source, src/program.bin and src/sound/sound.wasm stay in.
+*.nes
+*.sfc
+*.smc
+*.zip
+*.7z
+u2
+u4
+u23
+u24
+*.dis
+*.disasm

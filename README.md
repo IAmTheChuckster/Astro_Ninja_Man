@@ -1,6 +1,6 @@
-# Astro Ninja Man CV1000
+# Super Astro Ninja Man
 
-A port of Astro Ninja Man DX (Famicom/NES) to the Cave CV1000-D arcade board.<br>
+A port of Astro Ninja Man DX (Famicom) to the Cave CV1000-D arcade board and the Super Famicom.<br>
 This repository holds only source, tools and notes. **No ROM data is included**; you patch your own legally owned dump.
 
 ## About
@@ -22,20 +22,39 @@ I did all the testing and planning.
 - **Boss warning:** the music fades out slowly when the sign appears, instead of stopping dead.
 - **Layered ground on every stage:** the ground of stages 2, 3 and 4 now scrolls in strips at different speeds, as it already did in the others.
 
+## Super Famicom
+
+In development: the game runs from the title to the ending in emulators, with everything below. It also plays on a MiSTer; it has not been tried on a real console yet. The web patcher makes it from your `.nes` file alone.
+
+- **Stereo music:** the two melody channels are spread wide left and right, while bass and drums stay in the centre.
+- **Music during effects:** sound effects no longer cut off parts of the music.
+- **Clean drums:** every drum sample fades out over 2 ms, so none of them click.
+- **Boss warning:** the music fades out when the sign appears.
+- **Five stages in Normal Game:** Quick Game is now stage 3, and the old stages 3 and 4 are 4 and 5.
+- **Super Famicom Sound:** a sound player on the title menu, where QUICK GAME was. Choose any song or effect, play or stop it, and switch between stereo and mono. The rest of the title screen stays as on the Famicom, with no INSERT COIN.
+- **Layered ground on every stage** and **extra background stars** in layers, as in the CV1000 version.
+- **Less flicker:** the Super Famicom shows 32 sprites on a line instead of 8.
+- **Every button fires:** A, B, X and Y all do the same.
+- **Pause:** Start pauses the game while the music plays on, and Start again goes on.
+
 ## Patching the game
 
 ### Web Patcher
 
-Open the **[Web Patcher](https://iamthechuckster.github.io/Astro_Ninja_Man/)** (`index.html`) and drop in `dsmbl.zip` (Deathsmiles MegaBlack Label) and `Astro Ninja Man DX.nes`. It checks both, then lets you download `astroninja1000.zip` and the matching `.mra` for MiSTer. Everything runs in your browser; nothing is uploaded.
+Open the **[Web Patcher](https://iamthechuckster.github.io/Super_Astro_Ninja_Man/)** (`index.html`) and drop in your files. It checks them, then lets you download the game:
+
+- **Super Famicom:** needs `Astro Ninja Man DX.nes`. You get `Super Astro Ninja Man.sfc` and the `.mgl` that starts it on MiSTer.
+- **CV1000:** needs `dsmbl.zip` (Deathsmiles MegaBlack Label) as well. You get `astroninja1000.zip` and the matching `.mra` for MiSTer.
+
+Everything runs in your browser; nothing is uploaded.
 
 ### With Python
 
-Put `dsmbl.zip` and `Astro Ninja Man DX.nes` in `roms/` and run `python patch.py`. It needs [Node.js](https://nodejs.org) to convert the sound. It writes the same files as the web patcher to `work/out/`.
+Put `dsmbl.zip` and `Astro Ninja Man DX.nes` in `roms/` and run `python patch.py`. It needs [Node.js](https://nodejs.org) to convert the sound. It writes the same CV1000 files as the web patcher to `work/out/`.
 
 ## Testing
 
 Tested with MAME 0.289 and its music with a simulation of the MiSTer core's sound chip. It has not been tried on a real board<br>
-It may even work on a PCB but do so on your own risk.
 
 ## Credits
 
